@@ -1,0 +1,386 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM & CSS VARIABLES
+   ========================================================================== */
+:root {
+  --color-primary: #B22222;
+  --color-primary-hover: #8B1E1E;
+  --color-dark: #1F2937;
+  --color-light: #FFFFFF;
+  --color-text-muted: #F3F4F6;
+  --overlay-bg: rgba(0,0,0,.55);
+  --font-main: 'Poppins', sans-serif;
+  --transition-fast: .3s ease;
+  --transition-smooth: .35s ease;
+  --radius-full: 999px;
+  --radius-md: 8px;
+  --max-width: 1200px;
+}
+
+/* ==========================================================================
+   2. GLOBAL RESET & BASE STYLES
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-light);
+  background-color: var(--color-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ==========================================================================
+   3. HERO HEADER & NAVBAR LAYOUT
+   ========================================================================== */
+.hero-header {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Transparent Header Navigation */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.25rem 2rem;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0) 100%);
+}
+
+.nav-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo Styling */
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-badge {
+  background: var(--color-primary);
+  color: var(--color-dark);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  letter-spacing: 1px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  color: var(--color-light);
+}
+
+.brand-sub {
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* Navigation Menu */
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-light);
+  letter-spacing: 0.5px;
+  position: relative;
+  padding: 0.25rem 0;
+  transition: color var(--transition-fast);
+}
+
+/* Animated Underline Effect on Hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Checkbox Toggle Hack (Hidden on Desktop) */
+.nav-toggle-input,
+.nav-toggle-label {
+  display: none;
+}
+
+/* ==========================================================================
+   4. HERO BANNER & CONTENT
+   ========================================================================== */
+.hero-banner{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:6rem 1.5rem;
+
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("./assets/hero.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+/* Dark Reading Overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-bg);
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.85) 100%);
+  z-index: 1;
+}
+
+/* Hero Content Area */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+}
+
+.hero-tagline {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: white;
+  margin-bottom: 1rem;
+  padding: 0.35rem 1rem;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: var(--radius-full);
+}
+
+.hero-heading {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+  color: var(--color-light);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hero-description {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 300;
+  color: var(--color-text-muted);
+  max-width: 680px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   5. CTA BUTTONS & HOVER ANIMATIONS
+   ========================================================================== */
+.hero-cta-group {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 2.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-main);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-smooth);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+/* Primary Button */
+.btn-primary{
+    background:#B22222;
+    color:#fff;
+    border:none;
+    box-shadow:0 8px 20px rgba(178,34,34,.25);
+}
+
+.btn-primary:hover{
+    background:#8B1E1E;
+    transform:translateY(-3px);
+}
+
+/* Secondary Button */
+.btn-secondary{
+    background:transparent;
+    color:#fff;
+    border:2px solid #fff;
+}
+
+.btn-secondary:hover{
+    background:#fff;
+    color:#B22222;
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   6. RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+   ========================================================================== */
+
+/* Tablet Optimization (Max-width: 992px) */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+
+  .nav-list {
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile & Small Tablet Optimization (Max-width: 768px) */
+@media (max-width: 768px) {
+  
+  /* Mobile Hamburger Menu via Checkbox Hack */
+  .nav-toggle-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 101;
+  }
+
+  .hamburger-bar {
+    height: 3px;
+    width: 100%;
+    background-color: var(--color-light);
+    border-radius: 2px;
+    transition: all var(--transition-fast);
+  }
+
+  /* Slide-down Mobile Navigation Drawer */
+  .nav-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-dark);
+    flex-direction: column;
+    padding: 2rem;
+    gap: 1.5rem;
+    clip-path: circle(0% at 100% 0);
+    transition: clip-path var(--transition-smooth);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  /* Expand menu when checkbox is toggled */
+  .nav-toggle-input:checked ~ .nav-list {
+    clip-path: circle(140% at 100% 0);
+  }
+
+  /* Hamburger Icon Transformation */
+  .nav-toggle-input:checked ~ .nav-toggle-label .hamburger-bar:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+  
+  .nav-toggle-input:checked ~ .nav-toggle-label .hamburger-bar:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .nav-toggle-input:checked ~ .nav-toggle-label .hamburger-bar:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Extra Small Mobile Screens (Max-width: 480px) */
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 1rem;
+  }
+
+  .brand-sub {
+    font-size: 0.55rem;
+  }
+
+  .hero-tagline {
+    font-size: 0.75rem;
+  }
+}
